@@ -50,6 +50,7 @@ try {
   assert.equal(packageJson.exports.require, packageJson.main);
   assert.equal(packageJson.exports.import, "./index.mjs");
   assert.equal(packageJson.types, "./types/index.d.ts");
+  assert.equal(packageJson.exports.types, packageJson.types);
 
   fs.writeFileSync(
     path.join(consumerDir, "require.cjs"),
@@ -86,7 +87,7 @@ import {
   KafkaJSError,
   Partitioners,
   CompressionCodecs,
-} from "@dagher/kafkajs/index.mjs";
+} from "@dagher/kafkajs";
 
 const require = createRequire(import.meta.url);
 const commonjs = require("@dagher/kafkajs");
