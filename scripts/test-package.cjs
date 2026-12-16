@@ -82,7 +82,7 @@ assert.equal(packageExports.CompressionTypes.GZIP, 1);
     path.join(consumerDir, "mixed-import.mjs"),
     `import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import {
+import KafkaJS, {
   Kafka,
   KafkaJSError,
   Partitioners,
@@ -91,6 +91,9 @@ import {
 
 const require = createRequire(import.meta.url);
 const commonjs = require("@dagher/kafkajs");
+assert.strictEqual(KafkaJS, commonjs);
+assert.strictEqual(KafkaJS.Kafka, Kafka);
+assert(new KafkaJS.Kafka({ brokers: ["localhost:9092"] }) instanceof Kafka);
 assert.strictEqual(Kafka, commonjs.Kafka);
 assert.strictEqual(Partitioners, commonjs.Partitioners);
 assert.strictEqual(KafkaJSError, commonjs.KafkaJSError);
@@ -125,11 +128,13 @@ void compression;
   );
   fs.writeFileSync(
     path.join(consumerDir, "nodenext-consumer.mts"),
-    `import { Kafka, CompressionTypes, KafkaJSError } from "@dagher/kafkajs";
+    `import KafkaJS, { Kafka, CompressionTypes, KafkaJSError } from "@dagher/kafkajs";
 const kafka = new Kafka({ brokers: ["localhost:9092"] });
+const defaultKafka = new KafkaJS.Kafka({ brokers: ["localhost:9092"] });
 const compression: CompressionTypes = CompressionTypes.GZIP;
 const error = new KafkaJSError("typed package import");
 void kafka;
+void defaultKafka;
 void compression;
 void error;
 `,

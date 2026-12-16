@@ -51,6 +51,8 @@ const {
 
 const logLevel = LEVELS;
 
+export default kafka;
+
 export {
   Kafka,
   Partitioners,
