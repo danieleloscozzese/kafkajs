@@ -1,4 +1,4 @@
-const { describe, test, expect,  } = require("@jest/globals");
+const { describe, test, expect } = require("@jest/globals");
 
 const { decode, parse } = require("./response");
 
